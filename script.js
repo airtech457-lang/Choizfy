@@ -31,6 +31,102 @@ const products = [
     oldPrice: 2500,
     discount: "-50%",
     image: "https://images.unsplash.com/photo-1583863788434-e5855657e2ca?w=400"
+  },
+  {
+    id: 5,
+    name: "Wireless Gaming Mouse RGB",
+    price: 1950,
+    oldPrice: 3200,
+    discount: "-39%",
+    image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400"
+  },
+  {
+    id: 6,
+    name: "Women's Floral Summer Dress",
+    price: 2850,
+    oldPrice: 4500,
+    discount: "-37%",
+    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400"
+  },
+  {
+    id: 7,
+    name: "LED Desk Lamp with USB",
+    price: 1650,
+    oldPrice: 2800,
+    discount: "-41%",
+    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400"
+  },
+  {
+    id: 8,
+    name: "Men's Leather Wallet RFID",
+    price: 1350,
+    oldPrice: 2200,
+    discount: "-39%",
+    image: "https://images.unsplash.com/photo-1627123424575-188b556a8eb6?w=400"
+  },
+  {
+    id: 9,
+    name: "Portable Bluetooth Speaker Mini",
+    price: 1850,
+    oldPrice: 3000,
+    discount: "-38%",
+    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400"
+  },
+  {
+    id: 10,
+    name: "Stainless Steel Water Bottle",
+    price: 950,
+    oldPrice: 1600,
+    discount: "-41%",
+    image: "https://images.unsplash.com/photo-1602143407151-cd19b576c1de?w=400"
+  },
+  {
+    id: 11,
+    name: "Kids Educational Robot Toy",
+    price: 3500,
+    oldPrice: 5800,
+    discount: "-40%",
+    image: "https://images.unsplash.com/photo-1535378917042-10f27f69fa46?w=400"
+  },
+  {
+    id: 12,
+    name: "Ladies Perfume Gift Set",
+    price: 2250,
+    oldPrice: 3800,
+    discount: "-41%",
+    image: "https://images.unsplash.com/photo-1541643600914-78b0843814bd?w=400"
+  },
+  {
+    id: 13,
+    name: "Car Phone Holder Magnetic",
+    price: 750,
+    oldPrice: 1300,
+    discount: "-42%",
+    image: "https://images.unsplash.com/photo-1616422285623-13ff0162193c?w=400"
+  },
+  {
+    id: 14,
+    name: "Kitchen Knife Set 5 Pieces",
+    price: 3200,
+    oldPrice: 5000,
+    discount: "-36%",
+    image: "https://images.unsplash.com/photo-1593618998190-e752c8b5e395?w=400"
+  },
+  {
+    id: 15,
+    name: "Men's Sports Running Jacket",
+    price: 4500,
+    oldPrice: 7200,
+    discount: "-37%",
+    image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400"
+  },
+  {
+    id: 16,
+    name: "Cotton Bed Sheet Queen Size",
+    price: 2650,
+    oldPrice: 4200,
+    discount: "-37%",
+    image: "https://images.unsplash.com/photo-1522771739844-2a97cd45552d?w=400"
   }
 ];
 
