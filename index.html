@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choizfy - Online Shopping</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Header & Search Bar -->
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">Choizfy</div>
+      <div class="cart-icon" id="cartBtn">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search in Choizfy..." />
+      <button id="searchBtn">Search</button>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="banner">
+    <div class="banner-text">
+      <h2>Mega Flash Deals</h2>
+      <p>Up to 70% off on top picks today!</p>
+      <a href="#flash-sale" class="banner-btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Quick Categories -->
+  <section class="categories">
+    <div class="cat-item">📱<br />Mobiles</div>
+    <div class="cat-item">👕<br />Fashion</div>
+    <div class="cat-item">🎧<br />Electronics</div>
+    <div class="cat-item">🏠<br />Home</div>
+    <div class="cat-item">💄<br />Beauty</div>
+  </section>
+
+  <!-- Flash Sale Header + Live Countdown Timer -->
+  <section class="flash-sale" id="flash-sale">
+    <div class="flash-header">
+      <div class="flash-left">
+        <h3>Flash Sale</h3>
+        <span class="on-sale">On Sale Now</span>
+        <div class="timer">
+          <span class="timer-label">Ending in</span>
+          <span class="t-box" id="hours">00</span>:
+          <span class="t-box" id="minutes">00</span>:
+          <span class="t-box" id="seconds">00</span>
+        </div>
+      </div>
+      <a href="#products" class="shop-more">SHOP MORE</a>
+    </div>
+
+    <!-- Product Grid (Filled automatically by JavaScript) -->
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Bottom Toast Message -->
+  <div id="toast" class="toast">Added to cart!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
