@@ -6,7 +6,7 @@ const products = [
     price: 2450,
     oldPrice: 4500,
     discount: "-45%",
-    image: "https://via.placeholder.com/200x150?text=Earbuds"
+    image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400"
   },
   {
     id: 2,
@@ -14,7 +14,7 @@ const products = [
     price: 3890,
     oldPrice: 6000,
     discount: "-35%",
-    image: "https://via.placeholder.com/200x150?text=Smart+Watch"
+    image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400"
   },
   {
     id: 3,
@@ -22,7 +22,7 @@ const products = [
     price: 4200,
     oldPrice: 7000,
     discount: "-40%",
-    image: "https://via.placeholder.com/200x150?text=Shoes"
+    image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400"
   },
   {
     id: 4,
@@ -30,7 +30,7 @@ const products = [
     price: 1250,
     oldPrice: 2500,
     discount: "-50%",
-    image: "https://via.placeholder.com/200x150?text=Charger"
+    image: "https://images.unsplash.com/photo-1583863788434-e5855657e2ca?w=400"
   }
 ];
 
