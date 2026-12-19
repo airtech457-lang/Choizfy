@@ -257,3 +257,24 @@ function startBannerCarousel() {
 }
 
 startBannerCarousel();
+
+function startSnowfall() {
+  const snowfall = document.getElementById("snowfall");
+  if (!snowfall || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const flakeCount = 42;
+  for (let index = 0; index < flakeCount; index++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = "❄";
+    flake.style.setProperty("--snow-x", `${Math.random() * 100}%`);
+    flake.style.setProperty("--snow-size", `${8 + Math.random() * 12}px`);
+    flake.style.setProperty("--snow-duration", `${8 + Math.random() * 12}s`);
+    flake.style.setProperty("--snow-delay", `${-Math.random() * 20}s`);
+    flake.style.setProperty("--snow-drift", `${-50 + Math.random() * 100}px`);
+    flake.style.setProperty("--snow-opacity", `${0.55 + Math.random() * 0.4}`);
+    snowfall.appendChild(flake);
+  }
+}
+
+startSnowfall();

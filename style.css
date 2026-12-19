@@ -28,7 +28,7 @@ body {
 }
 
 .logo {
-  color: #fff;
+  color: #eaf6ff;
   font-size: 22px;
   font-weight: bold;
   letter-spacing: 0.5px;
@@ -549,6 +549,7 @@ body {
   position: fixed;
   bottom: 20px;
   left: 50%;
+  z-index: 120;
   transform: translateX(-50%);
   background: #333;
   color: #fff;
@@ -562,4 +563,49 @@ body {
 
 .toast.show {
   opacity: 1;
+}
+
+/* Gentle snowfall overlay */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -24px;
+  left: var(--snow-x);
+  color: #fff;
+  font-size: var(--snow-size);
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 3px #6b7280, 0 0 7px rgba(255, 255, 255, 0.9);
+  animation: snowfall-drift var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: transform;
+}
+
+@keyframes snowfall-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+  }
+  10% {
+    opacity: var(--snow-opacity);
+  }
+  90% {
+    opacity: var(--snow-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--snow-drift), 105vh, 0) rotate(300deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
 }
