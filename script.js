@@ -130,7 +130,7 @@ const products = [
   },
   {
     id: 17,
-    name: "Motor Bike Helmet Lock (PO9635)",
+    name: "Motorcycle Helmet Lock for Handlebars, Keyed",
     price: 570,
     oldPrice: 650,
     discount: "-12%",
