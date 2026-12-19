@@ -82,15 +82,15 @@ body {
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(115deg, rgba(255, 200, 90, 0.26) 0 22%, transparent 22%),
-    linear-gradient(135deg, #cc2f00 0%, #f85606 52%, #ff9a32 100%);
+    linear-gradient(115deg, rgba(220, 180, 255, 0.24) 0 22%, transparent 22%),
+    linear-gradient(135deg, #4c1d95 0%, #7c3aed 52%, #a855f7 100%);
   color: #fff;
   margin: 12px;
   min-height: 178px;
   padding: 24px 18px;
   border-radius: 12px;
   text-align: left;
-  box-shadow: 0 10px 24px rgba(248, 86, 6, 0.22);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.22);
   isolation: isolate;
 }
 
