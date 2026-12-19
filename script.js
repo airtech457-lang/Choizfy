@@ -127,6 +127,14 @@ const products = [
     oldPrice: 4200,
     discount: "-37%",
     image: "https://images.unsplash.com/photo-1522771739844-2a97cd45552d?w=400"
+  },
+  {
+    id: 17,
+    name: "Motor Bike Helmet Lock (PO9635)",
+    price: 570,
+    oldPrice: 650,
+    discount: "-12%",
+    image: "images/helmet-lock.svg"
   }
 ];
 
