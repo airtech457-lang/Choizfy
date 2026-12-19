@@ -574,15 +574,16 @@ body {
   pointer-events: none;
 }
 
-.snowflake {
+.snow-dot {
   position: absolute;
   top: -24px;
   left: var(--snow-x);
-  color: #fff;
-  font-size: var(--snow-size);
-  line-height: 1;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: var(--snow-color);
   opacity: 0;
-  text-shadow: 0 0 3px #6b7280, 0 0 7px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 5px var(--snow-color), 0 0 9px rgba(255, 255, 255, 0.7);
   animation: snowfall-drift var(--snow-duration) linear var(--snow-delay) infinite;
   will-change: transform;
 }

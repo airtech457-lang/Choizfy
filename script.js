@@ -262,18 +262,19 @@ function startSnowfall() {
   const snowfall = document.getElementById("snowfall");
   if (!snowfall || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const flakeCount = 42;
+  const snowColors = ["#ffffff", "#b8f2ff", "#a7f3d0", "#fde68a", "#fbcfe8", "#c4b5fd", "#bfdbfe"];
+  const flakeCount = 56;
   for (let index = 0; index < flakeCount; index++) {
-    const flake = document.createElement("span");
-    flake.className = "snowflake";
-    flake.textContent = "❄";
-    flake.style.setProperty("--snow-x", `${Math.random() * 100}%`);
-    flake.style.setProperty("--snow-size", `${8 + Math.random() * 12}px`);
-    flake.style.setProperty("--snow-duration", `${8 + Math.random() * 12}s`);
-    flake.style.setProperty("--snow-delay", `${-Math.random() * 20}s`);
-    flake.style.setProperty("--snow-drift", `${-50 + Math.random() * 100}px`);
-    flake.style.setProperty("--snow-opacity", `${0.55 + Math.random() * 0.4}`);
-    snowfall.appendChild(flake);
+    const dot = document.createElement("span");
+    dot.className = "snow-dot";
+    dot.style.setProperty("--snow-x", `${Math.random() * 100}%`);
+    dot.style.setProperty("--snow-size", `${4 + Math.random() * 6}px`);
+    dot.style.setProperty("--snow-color", snowColors[index % snowColors.length]);
+    dot.style.setProperty("--snow-duration", `${8 + Math.random() * 12}s`);
+    dot.style.setProperty("--snow-delay", `${-Math.random() * 20}s`);
+    dot.style.setProperty("--snow-drift", `${-50 + Math.random() * 100}px`);
+    dot.style.setProperty("--snow-opacity", `${0.6 + Math.random() * 0.35}`);
+    snowfall.appendChild(dot);
   }
 }
 
