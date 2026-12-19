@@ -235,7 +235,7 @@ body {
 .banner-text,
 .banner-art {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .banner-text {
