@@ -139,6 +139,7 @@ const products = [
   }
 ];
 
+const WHATSAPP_ORDER_NUMBER = "94785967983";
 let cartCount = 0;
 
 // Render Products into Grid
@@ -166,6 +167,15 @@ function displayProducts(list) {
       </div>
       <button class="add-btn" onclick="addToCart('${item.name}')">Add to Cart</button>
     `;
+    const orderLink = document.createElement("a");
+    const message = `Hello, I would like to order: ${item.name} (Rs. ${item.price.toLocaleString()}).`;
+    orderLink.className = "whatsapp-order";
+    orderLink.href = `https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${encodeURIComponent(message)}`;
+    orderLink.target = "_blank";
+    orderLink.rel = "noopener noreferrer";
+    orderLink.textContent = "Order on WhatsApp";
+    card.appendChild(orderLink);
+
     const productImage = card.querySelector(".product-img");
     if (item.fallbackImage) {
       productImage.addEventListener("error", () => {

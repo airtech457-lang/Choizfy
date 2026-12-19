@@ -544,6 +544,24 @@ body {
   background: #d94800;
 }
 
+.whatsapp-order {
+  display: block;
+  margin-top: 6px;
+  padding: 7px;
+  border-radius: 4px;
+  background: #20a85a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+
+.whatsapp-order:hover,
+.whatsapp-order:focus-visible {
+  background: #168747;
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
