@@ -127,6 +127,30 @@ const products = [
     oldPrice: 4200,
     discount: "-37%",
     image: "https://images.unsplash.com/photo-1522771739844-2a97cd45552d?w=400"
+  },
+  {
+    id: 17,
+    name: "Silicone Phone Case",
+    price: 650,
+    oldPrice: 1200,
+    discount: "-46%",
+    image: "https://images.unsplash.com/photo-1584461388231-2bb6a7b2f5b6?w=400"
+  },
+  {
+    id: 18,
+    name: "USB Type-C Cable 1m",
+    price: 450,
+    oldPrice: 800,
+    discount: "-44%",
+    image: "https://images.unsplash.com/photo-1588508065123-287b28e013da?w=400"
+  },
+  {
+    id: 19,
+    name: "Portable Mini Fan",
+    price: 750,
+    oldPrice: 1200,
+    discount: "-38%",
+    image: "https://images.unsplash.com/photo-1577162498937-4b39e5e7d9e5?w=400"
   }
 ];
 
