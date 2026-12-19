@@ -134,7 +134,8 @@ const products = [
     price: 572,
     oldPrice: 650,
     discount: "-12%",
-    image: "images/helmet-lock.svg"
+    image: "https://m.media-amazon.com/images/I/710lU7v6ouL._AC_UF1000,1000_QL80_FMwebp_.webp",
+    fallbackImage: "images/helmet-lock.svg"
   }
 ];
 
@@ -165,6 +166,12 @@ function displayProducts(list) {
       </div>
       <button class="add-btn" onclick="addToCart('${item.name}')">Add to Cart</button>
     `;
+    const productImage = card.querySelector(".product-img");
+    if (item.fallbackImage) {
+      productImage.addEventListener("error", () => {
+        productImage.src = item.fallbackImage;
+      }, { once: true });
+    }
     grid.appendChild(card);
   });
 }
