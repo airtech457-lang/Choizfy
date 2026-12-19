@@ -209,3 +209,51 @@ function startFlashTimer() {
 // Run on page load
 displayProducts(products);
 startFlashTimer();
+
+// Automatic Hero Offer Carousel
+function startBannerCarousel() {
+  const carousel = document.getElementById("bannerCarousel");
+  if (!carousel) return;
+
+  const slides = Array.from(carousel.querySelectorAll(".banner-slide"));
+  const dotsContainer = carousel.querySelector(".carousel-dots");
+  let currentSlide = 0;
+  let timer;
+
+  slides.forEach((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = `carousel-dot${index === 0 ? " active" : ""}`;
+    dot.setAttribute("aria-label", `Show offer ${index + 1}`);
+    dot.addEventListener("click", () => showSlide(index, true));
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsContainer.children);
+
+  function showSlide(index, restartTimer = false) {
+    slides[currentSlide].classList.remove("active");
+    dots[currentSlide].classList.remove("active");
+
+    currentSlide = (index + slides.length) % slides.length;
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+
+    if (restartTimer) {
+      clearInterval(timer);
+      timer = setInterval(() => showSlide(currentSlide + 1), 4000);
+    }
+  }
+
+  carousel.querySelector(".carousel-prev").addEventListener("click", () => {
+    showSlide(currentSlide - 1, true);
+  });
+
+  carousel.querySelector(".carousel-next").addEventListener("click", () => {
+    showSlide(currentSlide + 1, true);
+  });
+
+  timer = setInterval(() => showSlide(currentSlide + 1), 4000);
+}
+
+startBannerCarousel();
