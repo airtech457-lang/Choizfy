@@ -106,9 +106,7 @@ body {
   align-items: center;
   padding: 24px 18px;
   border-radius: 12px;
-  background:
-    linear-gradient(115deg, rgba(220, 180, 255, 0.24) 0 22%, transparent 22%),
-    linear-gradient(135deg, #4c1d95 0%, #7c3aed 52%, #a855f7 100%);
+  background: #4c1d95;
   opacity: 0;
   transform: translateX(28px);
   pointer-events: none;
@@ -123,15 +121,30 @@ body {
 }
 
 .banner-slide[data-theme="violet"] {
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0 22%, transparent 22%),
-    linear-gradient(135deg, #581c87 0%, #9333ea 58%, #c084fc 100%);
+  background: #581c87;
 }
 
 .banner-slide[data-theme="lavender"] {
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.18) 0 22%, transparent 22%),
-    linear-gradient(135deg, #6b21a8 0%, #a855f7 58%, #d8b4fe 100%);
+  background: #6b21a8;
+}
+
+.offer-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+.offer-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(76, 29, 149, 0.94) 0%, rgba(76, 29, 149, 0.78) 48%, rgba(76, 29, 149, 0.12) 100%);
 }
 
 .carousel-arrow {
