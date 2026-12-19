@@ -82,14 +82,14 @@ body {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.24) 0 70px, transparent 71px),
-    radial-gradient(circle at 92% 85%, rgba(255, 196, 61, 0.34) 0 90px, transparent 91px),
-    linear-gradient(135deg, #d83a00 0%, #f85606 58%, #ff9f43 100%);
+    linear-gradient(115deg, rgba(255, 200, 90, 0.26) 0 22%, transparent 22%),
+    linear-gradient(135deg, #cc2f00 0%, #f85606 52%, #ff9a32 100%);
   color: #fff;
   margin: 12px;
-  padding: 30px 18px;
-  border-radius: 14px;
-  text-align: center;
+  min-height: 178px;
+  padding: 24px 18px;
+  border-radius: 12px;
+  text-align: left;
   box-shadow: 0 10px 24px rgba(248, 86, 6, 0.22);
   isolation: isolate;
 }
@@ -98,47 +98,59 @@ body {
 .banner::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  z-index: 0;
   border-radius: 50%;
 }
 
 .banner::before {
-  width: 160px;
-  height: 160px;
-  right: -70px;
-  top: -65px;
+  width: 220px;
+  height: 220px;
+  right: -125px;
+  top: -130px;
+  background: rgba(255, 220, 140, 0.16);
 }
 
 .banner::after {
-  width: 110px;
-  height: 110px;
-  left: -55px;
-  bottom: -72px;
+  width: 150px;
+  height: 150px;
+  right: 28%;
+  bottom: -130px;
+  border: 18px solid rgba(255, 255, 255, 0.08);
+}
+
+.banner-text,
+.banner-art {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-text {
+  max-width: 58%;
 }
 
 .banner-tag {
   display: inline-block;
   margin-bottom: 8px;
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  background: rgba(116, 23, 0, 0.18);
-  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: #ffd33d;
+  color: #a92d00;
+  box-shadow: 0 3px 10px rgba(121, 36, 0, 0.12);
+  font-size: 10px;
   font-weight: bold;
-  letter-spacing: 1.4px;
+  letter-spacing: 1px;
 }
 
 .banner h2 {
-  font-size: clamp(26px, 7vw, 38px);
+  font-size: clamp(24px, 7vw, 36px);
   line-height: 1.05;
   margin-bottom: 8px;
-  text-shadow: 0 3px 12px rgba(119, 35, 0, 0.18);
+  text-shadow: 0 3px 12px rgba(119, 35, 0, 0.25);
 }
 
 .banner p {
   font-size: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .banner-btn {
@@ -146,8 +158,8 @@ body {
   background: #fff;
   color: #f85606;
   text-decoration: none;
-  padding: 10px 22px;
-  border-radius: 999px;
+  padding: 9px 18px;
+  border-radius: 4px;
   font-weight: bold;
   font-size: 14px;
   box-shadow: 0 8px 18px rgba(127, 38, 0, 0.18);
@@ -160,19 +172,99 @@ body {
   box-shadow: 0 12px 22px rgba(127, 38, 0, 0.24);
 }
 
+.banner-art {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  width: 42%;
+  height: 100%;
+}
+
+.discount-badge {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 94px;
+  height: 94px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: #ffd33d;
+  color: #c52d00;
+  transform: rotate(7deg);
+  box-shadow: 0 10px 22px rgba(118, 32, 0, 0.22);
+}
+
+.discount-badge strong {
+  font-size: 28px;
+  line-height: 0.95;
+}
+
+.discount-badge span {
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+}
+
+.art-bag {
+  position: absolute;
+  filter: drop-shadow(0 8px 8px rgba(113, 34, 0, 0.18));
+}
+
+.art-bag-one {
+  left: 8px;
+  bottom: 12px;
+  font-size: 54px;
+  transform: rotate(-8deg);
+}
+
+.art-bag-two {
+  left: 50%;
+  bottom: 4px;
+  font-size: 38px;
+  transform: rotate(9deg);
+}
+
 @media (min-width: 700px) {
   .banner {
     min-height: 220px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    padding: 28px 36px;
   }
 
   .banner-text {
-    max-width: 520px;
+    max-width: 55%;
   }
 
   .banner p {
     font-size: 16px;
+  }
+
+  .discount-badge {
+    width: 118px;
+    height: 118px;
+    right: 62px;
+    top: 34px;
+  }
+
+  .discount-badge strong {
+    font-size: 36px;
+  }
+
+  .art-bag-one {
+    left: 15%;
+    bottom: 22px;
+    font-size: 70px;
+  }
+
+  .art-bag-two {
+    left: 38%;
+    bottom: 18px;
+    font-size: 48px;
   }
 }
 
