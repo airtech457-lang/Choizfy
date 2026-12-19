@@ -131,7 +131,7 @@ const products = [
   {
     id: 17,
     name: "Motorcycle Helmet Lock for Handlebars, Keyed",
-    price: 570,
+    price: 572,
     oldPrice: 650,
     discount: "-12%",
     image: "images/helmet-lock.svg"
