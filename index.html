@@ -3,66 +3,1197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Choizfy - Online Shopping</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Choizfy - Islandwide Online Shopping Sri Lanka</title>
+  <style>
+    :root {
+      --primary: #f57224;
+      --primary-dark: #d6590f;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #212121;
+      --muted: #757575;
+      --success: #25d366;
+      --danger: #e53935;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 50px;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-text {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      font-weight: 400;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      outline: none;
+      color: #000;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .cart-badge {
+      background: #fff;
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 2px 7px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Admin Bar */
+    .admin-bar {
+      display: none;
+      background: #334155;
+      color: #fff;
+      padding: 10px 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .admin-bar.active {
+      display: block;
+    }
+
+    .admin-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .admin-btn.danger {
+      background: #dc2626;
+    }
+
+    .admin-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    /* Hero Banner */
+    .banner {
+      background: linear-gradient(135deg, #f57224, #ff8f3a);
+      color: #fff;
+      border-radius: 10px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(245, 114, 36, 0.25);
+    }
+
+    .banner h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+
+    .banner-badge {
+      background: #fff;
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Categories Bar */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .cat-btn {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .flash-timer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .timer-box {
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 80%;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .card-img-wrapper img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .disc-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 2.4em;
+    }
+
+    .price-row {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      color: var(--primary);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .old-price {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      margin-top: auto;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .admin-card-actions {
+      display: none;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .admin-mode-on .admin-card-actions {
+      display: flex;
+    }
+
+    .btn-edit {
+      flex: 1;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal / Drawer */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Cart Drawer */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 200;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      background: #fff;
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s ease;
+      box-shadow: -4px 0 16px rgba(0,0,0,0.15);
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 14px 18px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 10px 0;
+    }
+
+    .cart-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #eee;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.2;
+    }
+
+    .cart-item-price {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 16px;
+      background: #f8fafc;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 10px 0;
+    }
+
+    .wa-checkout-btn {
+      width: 100%;
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .wa-checkout-btn:hover {
+      background: #1eb954;
+    }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 400;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Top Header & Search Bar -->
-  <header class="header">
-    <div class="header-top">
-      <div class="logo">Choizfy</div>
-      <div class="cart-icon" id="cartBtn">
-        🛒 <span class="cart-count" id="cartCount">0</span>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo" onclick="setCategory('All')">
+        🛒 Choizfy
       </div>
-    </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search in Choizfy..." />
-      <button id="searchBtn">Search</button>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search in Choizfy..." oninput="render()" />
+      </div>
+
+      <div class="header-actions">
+        <button class="header-btn" onclick="toggleAdminMode()" id="adminToggleBtn">
+          ✏️ Edit Mode
+        </button>
+        <button class="header-btn" onclick="toggleCart(true)">
+          🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="banner">
-    <div class="banner-text">
-      <h2>Mega Flash Deals</h2>
-      <p>Up to 70% off on top picks today!</p>
-      <a href="#flash-sale" class="banner-btn">Shop Now</a>
+  <!-- Admin Toolbar -->
+  <div class="admin-bar" id="adminBar">
+    <div class="admin-container">
+      <div class="admin-title">
+        🛠️ <span>Admin Mode Active — Edit or Add Products Below</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="admin-btn" onclick="openAddModal()">➕ Add New Product</button>
+        <button class="admin-btn danger" onclick="resetDefaultProducts()">🔄 Reset Defaults</button>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Quick Categories -->
-  <section class="categories">
-    <div class="cat-item">📱<br />Mobiles</div>
-    <div class="cat-item">👕<br />Fashion</div>
-    <div class="cat-item">🎧<br />Electronics</div>
-    <div class="cat-item">🏠<br />Home</div>
-    <div class="cat-item">💄<br />Beauty</div>
-  </section>
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Hero Banner -->
+    <div class="banner">
+      <div>
+        <h1>Welcome to Choizfy 🛒</h1>
+        <p>Islandwide Delivery | Cash on Delivery (COD) | WhatsApp 0785967983</p>
+      </div>
+      <div class="banner-badge">⚡ MEGA FLASH DEALS</div>
+    </div>
 
-  <!-- Flash Sale Header + Live Countdown Timer -->
-  <section class="flash-sale" id="flash-sale">
-    <div class="flash-header">
-      <div class="flash-left">
-        <h3>Flash Sale</h3>
-        <span class="on-sale">On Sale Now</span>
-        <div class="timer">
-          <span class="timer-label">Ending in</span>
-          <span class="t-box" id="hours">00</span>:
-          <span class="t-box" id="minutes">00</span>:
-          <span class="t-box" id="seconds">00</span>
+    <!-- Category Filter Bar -->
+    <div class="categories" id="catBar">
+      <button class="cat-btn active" onclick="setCategory('All')">All</button>
+      <button class="cat-btn" onclick="setCategory('Motor Accessories')">Motor Accessories</button>
+      <button class="cat-btn" onclick="setCategory('Electronics')">Electronics</button>
+      <button class="cat-btn" onclick="setCategory('Fashion')">Fashion</button>
+      <button class="cat-btn" onclick="setCategory('Home & Living')">Home & Living</button>
+      <button class="cat-btn" onclick="setCategory('Phone Accessories')">Phone Accessories</button>
+      <button class="cat-btn" onclick="setCategory('Beauty')">Beauty</button>
+    </div>
+
+    <!-- Flash Sale Bar -->
+    <div class="section-header">
+      <div class="section-title">⚡ Flash Deals & Top Picks</div>
+      <div class="flash-timer">
+        <span>Ending in:</span>
+        <span class="timer-box" id="timerHours">05</span> :
+        <span class="timer-box" id="timerMinutes">42</span> :
+        <span class="timer-box" id="timerSeconds">18</span>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="modalHeading">Add New Product</span>
+        <button onclick="closeProductModal()" style="border:none; background:none; font-size:1.5rem; cursor:pointer;">✕</button>
+      </div>
+      <input type="hidden" id="editProductId" />
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" id="prodName" class="form-control" placeholder="e.g. Motor Bike Helmet Lock" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="prodCategory" class="form-control">
+          <option value="Motor Accessories">Motor Accessories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Home & Living">Home & Living</option>
+          <option value="Phone Accessories">Phone Accessories</option>
+          <option value="Beauty">Beauty</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Sale Price (Rs.)</label>
+        <input type="number" id="prodPrice" class="form-control" placeholder="550" />
+      </div>
+      <div class="form-group">
+        <label>Original / Old Price (Rs.)</label>
+        <input type="number" id="prodOldPrice" class="form-control" placeholder="650" />
+      </div>
+      <div class="form-group">
+        <label>Image URL or Link</label>
+        <input type="text" id="prodImage" class="form-control" placeholder="https://images.unsplash.com/..." />
+        <small style="color:#64748b; font-size:0.75rem;">Paste an image URL or choose one below:</small>
+        <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
+          <button type="button" style="font-size:0.75rem; padding:4px 8px; cursor:pointer;" onclick="setPresetImg('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400&q=80')">🔒 Lock Image</button>
+          <button type="button" style="font-size:0.75rem; padding:4px 8px; cursor:pointer;" onclick="setPresetImg('https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80')">🎧 Earbuds</button>
+          <button type="button" style="font-size:0.75rem; padding:4px 8px; cursor:pointer;" onclick="setPresetImg('https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&q=80')">⌚ Smart Watch</button>
         </div>
       </div>
-      <a href="#products" class="shop-more">SHOP MORE</a>
+      <div class="modal-actions">
+        <button class="admin-btn danger" type="button" onclick="closeProductModal()">Cancel</button>
+        <button class="admin-btn" type="button" onclick="saveProduct()">Save Product</button>
+      </div>
     </div>
+  </div>
 
-    <!-- Product Grid (Filled automatically by JavaScript) -->
-    <div class="product-grid" id="productGrid"></div>
-  </section>
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <span>Shopping Cart</span>
+      <button class="close-cart" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <p style="text-align:center; color:#64748b; margin-top:40px;">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="form-group">
+        <label>Delivery Location</label>
+        <select id="delArea" class="form-control" onchange="renderCart()">
+          <option value="300">Colombo - Rs. 300</option>
+          <option value="350" selected>Gampaha - Rs. 350</option>
+          <option value="400">Kandy - Rs. 400</option>
+          <option value="450">Galle - Rs. 450</option>
+          <option value="500">Other Islandwide - Rs. 500</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <input type="text" id="custName" class="form-control" placeholder="Your Name" />
+      </div>
+      <div class="form-group">
+        <input type="text" id="custPhone" class="form-control" placeholder="Phone Number" />
+      </div>
+      <div class="form-group">
+        <textarea id="custAddress" class="form-control" rows="2" placeholder="Delivery Address"></textarea>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee:</span>
+        <span>Rs. <span id="delFee">350</span></span>
+      </div>
+      <div class="total-row">
+        <span>Total:</span>
+        <span style="color:var(--primary);">Rs. <span id="cartTotal">0</span></span>
+      </div>
+      <button class="wa-checkout-btn" onclick="checkoutWhatsApp()">
+        Order via WhatsApp (COD) ✅
+      </button>
+    </div>
+  </div>
 
-  <!-- Bottom Toast Message -->
-  <div id="toast" class="toast">Added to cart!</div>
+  <!-- Toast -->
+  <div class="toast" id="toast">Added to cart!</div>
 
-  <script src="script.js"></script>
+  <script>
+    const WHATSAPP_NUMBER = "94785967983";
+
+    // Default Catalog (including Motor Bike Helmet Lock!)
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p101",
+        name: "Motor Bike Helmet Lock (Anti-Theft Security)",
+        category: "Motor Accessories",
+        price: 550,
+        oldPrice: 650,
+        image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400&q=80"
+      },
+      {
+        id: "p102",
+        name: "Wireless Bluetooth Earbuds Pro",
+        category: "Electronics",
+        price: 2450,
+        oldPrice: 4500,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80"
+      },
+      {
+        id: "p103",
+        name: "Smart Watch Series 8 Waterproof",
+        category: "Electronics",
+        price: 3890,
+        oldPrice: 6000,
+        image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&q=80"
+      },
+      {
+        id: "p104",
+        name: "Silicone Phone Case Protective",
+        category: "Phone Accessories",
+        price: 650,
+        oldPrice: 1200,
+        image: "https://images.unsplash.com/photo-1584461388231-2bb6a7b2f5b6?w=400&q=80"
+      },
+      {
+        id: "p105",
+        name: "Fast USB Type-C Charging Cable 1m",
+        category: "Phone Accessories",
+        price: 450,
+        oldPrice: 800,
+        image: "https://images.unsplash.com/photo-1588508065123-287b28e013da?w=400&q=80"
+      },
+      {
+        id: "p106",
+        name: "Portable USB Rechargeable Mini Fan",
+        category: "Electronics",
+        price: 750,
+        oldPrice: 1200,
+        image: "https://images.unsplash.com/photo-1577162498937-4b39e5e7d9e5?w=400&q=80"
+      },
+      {
+        id: "p107",
+        name: "Men's Casual Running Shoes",
+        category: "Fashion",
+        price: 4200,
+        oldPrice: 7000,
+        image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&q=80"
+      },
+      {
+        id: "p108",
+        name: "LED Rechargeable Desk Lamp",
+        category: "Home & Living",
+        price: 1650,
+        oldPrice: 2800,
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&q=80"
+      }
+    ];
+
+    let products = loadProducts();
+    let cart = [];
+    let currentCategory = "All";
+    let isAdminMode = false;
+
+    function loadProducts() {
+      const saved = localStorage.getItem("choizfy_products_catalog");
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      return [...DEFAULT_PRODUCTS];
+    }
+
+    function saveProductsToStorage() {
+      localStorage.setItem("choizfy_products_catalog", JSON.stringify(products));
+    }
+
+    function resetDefaultProducts() {
+      if (confirm("Reset all products back to default catalog?")) {
+        products = [...DEFAULT_PRODUCTS];
+        saveProductsToStorage();
+        render();
+        showToast("Products reset to default!");
+      }
+    }
+
+    function toggleAdminMode() {
+      isAdminMode = !isAdminMode;
+      document.body.classList.toggle("admin-mode-on", isAdminMode);
+      document.getElementById("adminBar").classList.toggle("active", isAdminMode);
+      document.getElementById("adminToggleBtn").innerText = isAdminMode ? "✅ Exit Edit" : "✏️ Edit Mode";
+      render();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.innerText === cat);
+      });
+      render();
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("productGrid");
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "All" || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#64748b; padding:40px 0;">No products found in this section.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const oldP = p.oldPrice || (p.price * 1.3);
+        const disc = Math.round(((oldP - p.price) / oldP) * 100);
+
+        return `
+          <div class="card">
+            <div class="card-img-wrapper">
+              <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x300?text=Product+Image'" />
+              <span class="disc-tag">-${disc}%</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${p.name}</div>
+              <div class="price-row">
+                <span class="price">Rs. ${Number(p.price).toLocaleString()}</span>
+                <span class="old-price">Rs. ${Number(oldP).toLocaleString()}</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+              <div class="admin-card-actions">
+                <button class="btn-edit" onclick="openEditModal('${p.id}')">✏️ Edit</button>
+                <button class="btn-delete" onclick="deleteProduct('${p.id}')">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* Modal Add / Edit */
+    function openAddModal() {
+      document.getElementById("modalHeading").innerText = "Add New Product";
+      document.getElementById("editProductId").value = "";
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodCategory").value = "Motor Accessories";
+      document.getElementById("prodPrice").value = "";
+      document.getElementById("prodOldPrice").value = "";
+      document.getElementById("prodImage").value = "";
+      document.getElementById("productModal").classList.add("active");
+    }
+
+    function openEditModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modalHeading").innerText = "Edit Product";
+      document.getElementById("editProductId").value = p.id;
+      document.getElementById("prodName").value = p.name;
+      document.getElementById("prodCategory").value = p.category || "Motor Accessories";
+      document.getElementById("prodPrice").value = p.price;
+      document.getElementById("prodOldPrice").value = p.oldPrice || "";
+      document.getElementById("prodImage").value = p.image;
+      document.getElementById("productModal").classList.add("active");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("active");
+    }
+
+    function setPresetImg(url) {
+      document.getElementById("prodImage").value = url;
+    }
+
+    function saveProduct() {
+      const id = document.getElementById("editProductId").value;
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCategory").value;
+      const price = parseFloat(document.getElementById("prodPrice").value);
+      const oldPrice = parseFloat(document.getElementById("prodOldPrice").value) || (price * 1.3);
+      const image = document.getElementById("prodImage").value.trim() || "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400&q=80";
+
+      if (!name || isNaN(price)) {
+        alert("Please enter a valid product name and price.");
+        return;
+      }
+
+      if (id) {
+        // Edit existing
+        const index = products.findIndex(x => x.id === id);
+        if (index !== -1) {
+          products[index] = { id, name, category, price, oldPrice, image };
+        }
+      } else {
+        // Add new
+        const newId = "p" + Date.now();
+        products.unshift({ id: newId, name, category, price, oldPrice, image });
+      }
+
+      saveProductsToStorage();
+      closeProductModal();
+      render();
+      showToast(id ? "Product updated!" : "Product added!");
+    }
+
+    function deleteProduct(id) {
+      if (confirm("Are you sure you want to delete this product?")) {
+        products = products.filter(x => x.id !== id);
+        saveProductsToStorage();
+        render();
+        showToast("Product deleted.");
+      }
+    }
+
+    /* Cart Drawer Logic */
+    function toggleCart(show) {
+      document.getElementById("cartDrawer").classList.toggle("open", show);
+      document.getElementById("cartOverlay").style.display = show ? "block" : "none";
+      if (show) renderCart();
+    }
+
+    function addToCart(id) {
+      const prod = products.find(x => x.id === id);
+      if (!prod) return;
+
+      const inCart = cart.find(c => c.id === id);
+      if (inCart) {
+        inCart.qty += 1;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+
+      updateCartBadge();
+      showToast(`Added "${prod.name}" to cart!`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartBadge").innerText = totalQty;
+    }
+
+    function renderCart() {
+      const cartBody = document.getElementById("cartBody");
+      const delFee = parseInt(document.getElementById("delArea").value) || 350;
+      document.getElementById("delFee").innerText = delFee;
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = `<p style="text-align:center; color:#64748b; margin-top:40px;">Your cart is empty.</p>`;
+        document.getElementById("cartTotal").innerText = "0";
+        return;
+      }
+
+      let subtotal = 0;
+      cartBody.innerHTML = cart.map((item) => {
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+        return `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}" />
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">Rs. ${item.price.toLocaleString()} x ${item.qty} = Rs. ${itemTotal.toLocaleString()}</div>
+            </div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotal").innerText = (subtotal + delFee).toLocaleString();
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert("Your cart is empty!");
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+
+      if (!name || !phone || !address) {
+        return alert("Please enter your Name, Phone Number, and Delivery Address.");
+      }
+
+      const areaText = document.getElementById("delArea").options[document.getElementById("delArea").selectedIndex].text;
+      const total = document.getElementById("cartTotal").innerText;
+
+      let msg = `🛒 *New Order - Choizfy*\n\n`;
+      cart.forEach(item => {
+        msg += `• ${item.name} (x${item.qty}) - Rs. ${(item.price * item.qty).toLocaleString()}\n`;
+      });
+      msg += `\n📍 Delivery: ${areaText}\n💰 *Total Amount: Rs. ${total}* (Cash on Delivery)\n\n`;
+      msg += `👤 *Customer Details:*\n`;
+      msg += `Name: ${name}\n`;
+      msg += `Phone: ${phone}\n`;
+      msg += `Address: ${address}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.innerText = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    /* Live Countdown Timer */
+    function startTimer() {
+      let seconds = 5 * 3600 + 42 * 60 + 18;
+      setInterval(() => {
+        if (seconds <= 0) seconds = 6 * 3600;
+        seconds--;
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = seconds % 60;
+        document.getElementById("timerHours").innerText = String(h).padStart(2, "0");
+        document.getElementById("timerMinutes").innerText = String(m).padStart(2, "0");
+        document.getElementById("timerSeconds").innerText = String(s).padStart(2, "0");
+      }, 1000);
+    }
+
+    // Init
+    render();
+    startTimer();
+  </script>
 </body>
 </html>

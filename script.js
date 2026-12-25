@@ -151,6 +151,14 @@ const products = [
     oldPrice: 1200,
     discount: "-38%",
     image: "https://images.unsplash.com/photo-1577162498937-4b39e5e7d9e5?w=400"
+  },
+  {
+    id: 20,
+    name: "Travel Iorn",
+    price: 1250,
+    oldPrice: 1500,
+    discount: "-16.7%",
+    image: "https://ibb.co/vvqm06Tb"
   }
 ];
 
