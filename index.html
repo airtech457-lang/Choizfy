@@ -32,26 +32,7 @@
   </style>
 </head>
 <body>
-  <style>
-.card-image img{cursor:zoom-in}
-.view-only #usePreviewPhoto{display:none}
-</style>
-<script>
-document.getElementById("productGrid").addEventListener("click",function(e){
-  if(!e.target.matches(".card-image img"))return;
-  document.getElementById("largePhotoImage").src=e.target.src;
-  document.getElementById("photoPreviewTitle").textContent=e.target.alt;
-  document.getElementById("photoPreviewCategory").textContent="";
-  var box=document.getElementById("photoPreviewOverlay");
-  box.classList.add("active","view-only");
-});
-var oldClose=closeLargePhotoPreview;
-closeLargePhotoPreview=function(){
-  oldClose();
-  document.getElementById("photoPreviewOverlay").classList.remove("view-only");
-};
-</script>
-  <div class="top-strip">Islandwide delivery <strong>·</strong> Cash on delivery <strong>·</strong> WhatsApp 078 596 7983</div>
+    <div class="top-strip">Islandwide delivery <strong>·</strong> Cash on delivery <strong>·</strong> WhatsApp 078 596 7983</div>
   <header>
     <div class="header-inner">
       <button class="logo" onclick="setCategory('All')">choiz<span>fy</span></button>
@@ -149,5 +130,25 @@ closeLargePhotoPreview=function(){
     function startTimer(){let seconds=20538;setInterval(()=>{if(seconds<=0)seconds=21600;seconds--;const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;document.getElementById("timerHours").innerText=String(h).padStart(2,"0");document.getElementById("timerMinutes").innerText=String(m).padStart(2,"0");document.getElementById("timerSeconds").innerText=String(s).padStart(2,"0")},1000)}
     render();startTimer();
   </script>
+<style>
+.card{cursor:pointer}
+.view-only #usePreviewPhoto{display:none}
+</style>
+<script>
+document.getElementById("productGrid").addEventListener("click",function(e){
+  var card=e.target.closest(".card");
+  if(!card||e.target.closest("button"))return;
+  var img=card.querySelector(".card-image img");
+  document.getElementById("largePhotoImage").src=img.src;
+  document.getElementById("photoPreviewTitle").textContent=img.alt;
+  document.getElementById("photoPreviewCategory").textContent=card.querySelector(".price").textContent;
+  document.getElementById("photoPreviewOverlay").classList.add("active","view-only");
+});
+var oldClose=closeLargePhotoPreview;
+closeLargePhotoPreview=function(){
+  oldClose();
+  document.getElementById("photoPreviewOverlay").classList.remove("view-only");
+};
+</script>
 </body>
 </html>
