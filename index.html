@@ -32,6 +32,25 @@
   </style>
 </head>
 <body>
+  <style>
+.card-image img{cursor:zoom-in}
+.view-only #usePreviewPhoto{display:none}
+</style>
+<script>
+document.getElementById("productGrid").addEventListener("click",function(e){
+  if(!e.target.matches(".card-image img"))return;
+  document.getElementById("largePhotoImage").src=e.target.src;
+  document.getElementById("photoPreviewTitle").textContent=e.target.alt;
+  document.getElementById("photoPreviewCategory").textContent="";
+  var box=document.getElementById("photoPreviewOverlay");
+  box.classList.add("active","view-only");
+});
+var oldClose=closeLargePhotoPreview;
+closeLargePhotoPreview=function(){
+  oldClose();
+  document.getElementById("photoPreviewOverlay").classList.remove("view-only");
+};
+</script>
   <div class="top-strip">Islandwide delivery <strong>·</strong> Cash on delivery <strong>·</strong> WhatsApp 078 596 7983</div>
   <header>
     <div class="header-inner">
