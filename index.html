@@ -96,7 +96,7 @@
       {id:"p108",name:"LED Rechargeable Desk Lamp",category:"Home & Living",price:1650,oldPrice:2800,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80"}
     ];
     let products=loadProducts(),cart=[],currentCategory="All",isAdminMode=false,photoLibraryItems=[],selectedPhotoIndex=-1;
-    const OWNER_PASSWORD_HASH="b22df9597a8d2843b2ef6d07b5c9a5ec848aea03779b55f36afc2a7f39f04db9";
+    const OWNER_PASSWORD_HASH="";
     function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c])}
     function loadProducts(){const saved=localStorage.getItem("choizfy_products_catalog");if(saved){try{return JSON.parse(saved)}catch(e){console.error(e)}}return [...DEFAULT_PRODUCTS]}
     function saveProductsToStorage(){try{localStorage.setItem("choizfy_products_catalog",JSON.stringify(products));return true}catch(error){console.error(error);alert("This photo is too large for browser storage. Please choose a smaller image.");return false}}
@@ -149,6 +149,86 @@ closeLargePhotoPreview=function(){
   oldClose();
   document.getElementById("photoPreviewOverlay").classList.remove("view-only");
 };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient("https://eoarceqilqocayticvru.supabase.co","sb_publishable_LDVaCKJxwLc421gAszpNoA_TTduodIV");
+let signedIn=false,saving=false;
+ownerUnlocked=()=>signedIn;
+const toRow=(p,image)=>({id:String(p.id),name:p.name,category:p.category,price:p.price,old_price:p.oldPrice||null,image:image});
+const fromRow=r=>({id:r.id,name:r.name,category:r.category,price:Number(r.price),oldPrice:Number(r.old_price||r.price),image:r.image});
+async function loadOnline(){
+  const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+  if(error){console.error(error);return}
+  if(data.length){products=data.map(fromRow);render()}
+}
+function shrink(src){
+  return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{
+    const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=img.width*k;c.height=img.height*k;const x=c.getContext("2d");
+    x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    c.toBlob(b=>b?ok(b):no(new Error("Photo could not be read")),"image/jpeg",0.82)};
+    img.onerror=()=>no(new Error("Photo could not be read"));img.src=src});
+}
+async function putPhoto(src){
+  if(!src.startsWith("data:"))return src;
+  const path=Date.now()+"-"+Math.random().toString(36).slice(2)+".jpg";
+  const {error}=await db.storage.from("photos").upload(path,await shrink(src),{contentType:"image/jpeg"});
+  if(error)throw error;
+  return db.storage.from("photos").getPublicUrl(path).data.publicUrl;
+}
+saveProduct=async function(){
+  if(!requireOwner()||saving)return;
+  const v=i=>document.getElementById(i).value.trim();
+  const name=v("prodName"),price=parseFloat(v("prodPrice")),image=v("prodImage");
+  if(!name||!(price>0)||!image)return alert("Add a name, price and photo.");
+  saving=true;showToast("Saving...");
+  try{
+    const p={id:v("editProductId")||"p"+Date.now(),name,category:v("prodCategory"),price,oldPrice:parseFloat(v("prodOldPrice"))||price};
+    const {error}=await db.from("products").upsert(toRow(p,await putPhoto(image)));
+    if(error)throw error;
+    closeProductModal();await loadOnline();showToast("Saved online");
+  }catch(e){alert("Not saved: "+e.message)}
+  saving=false;
+};
+deleteProduct=async function(id){
+  if(!requireOwner()||!confirm("Remove this product?"))return;
+  const {data,error}=await db.from("products").delete().eq("id",String(id)).select();
+  if(error||!data.length)return alert("Not removed. Copy your products online first, then try again.");
+  products=products.filter(p=>p.id!=id);render();showToast("Product removed");
+};
+async function copyOldProducts(){
+  if(!requireOwner())return;
+  let list=products;
+  try{list=JSON.parse(localStorage.getItem("choizfy_products_catalog"))||products}catch(e){}
+  if(!confirm("Copy "+list.length+" products from this phone online?"))return;
+  let done=0;
+  for(const p of [...list].reverse()){
+    try{const {error}=await db.from("products").upsert(toRow(p,await putPhoto(p.image)));if(error)throw error;done++;showToast("Copied "+done+" of "+list.length)}
+    catch(e){alert("Stopped at "+p.name+": "+e.message);break}
+  }
+  await loadOnline();
+  alert(done+" of "+list.length+" products are online.");
+}
+const oldToggle=toggleAdminMode;
+toggleAdminMode=async function(){
+  if(!isAdminMode&&!signedIn){
+    const email=prompt("Owner email");if(!email)return;
+    const password=prompt("Password");if(!password)return;
+    const {error}=await db.auth.signInWithPassword({email:email.trim(),password});
+    if(error)return alert("Login failed: "+error.message);
+    signedIn=true;
+  }
+  return oldToggle();
+};
+const actions=document.querySelector(".admin-actions");
+actions.querySelector(".ghost").remove();
+actions.insertAdjacentHTML("beforeend",'<button class="admin-btn ghost" onclick="copyOldProducts()">Copy old products</button>');
+const editBtn=document.getElementById("adminToggleBtn");
+const showEdit=()=>editBtn.style.display=location.hash==="#owner"?"":"none";
+addEventListener("hashchange",showEdit);showEdit();
+db.auth.getSession().then(({data})=>{signedIn=!!data.session});
+loadOnline();
 </script>
 </body>
 </html>
